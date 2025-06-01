@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adicionar Notícias</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="qxbim-agora-logo.png" alt="Logo QXBIM AGORA" class="logo">
+            <h1>Adicionar Notícias</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Página Inicial</a></li>
+                <li><a href="admin.html">Adicionar Notícias</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <form id="news-form" enctype="multipart/form-data">
+            <label for="title">Título da Notícia:</label>
+            <input type="text" id="title" name="title" required>
+            <label for="content">Conteúdo da Notícia:</label>
+            <textarea id="content" name="content" required></textarea>
+            <label for="image">Imagem da Notícia:</label>
+            <input type="file" id="image" name="image" accept="image/*" required>
+            <button type="submit">Adicionar Notícia</button>
+        </form>
+        <div id="news-list">
+            <!-- Lista de notícias para deletar -->
+        </div>
+    </main>
+    <footer>
+        <p>&copy; 2025 Notícias de Quixeramobim. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quixeramobim Agora | Notícias da Cidade</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Barra de Topo -->
+    <div class="top-bar">
+        <div class="container">
+            <span><i class="fas fa-calendar-alt"></i> Hoje: <span id="current-date"></span></span>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cabeçalho -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="images/logo.png" alt="Quixeramobim Agora">
+                <h1>Quixeramobim <span>Agora</span></h1>
+            </div>
+            <div class="search-box">
+                <input type="text" placeholder="Buscar notícias...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Menu de Navegação -->
+    <nav>
+        <div class="container">
+            <button class="menu-toggle"><i class="fas fa-bars"></i> Menu</button>
+            <ul>
+                <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#"><i class="fas fa-landmark"></i> Política</a></li>
+                <li><a href="#"><i class="fas fa-dollar-sign"></i> Economia</a></li>
+                <li><a href="#"><i class="fas fa-school"></i> Educação</a></li>
+                <li><a href="#"><i class="fas fa-theater-masks"></i> Cultura</a></li>
+                <li><a href="#"><i class="fas fa-running"></i> Esportes</a></li>
+                <li><a href="#"><i class="fas fa-heartbeat"></i> Saúde</a></li>
+                <li><a href="#"><i class="fas fa-phone-alt"></i> Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Banner Principal -->
+    <section class="main-banner">
+        <div class="container">
+            <img src="images/banner.jpg" alt="Banner Principal">
+        </div>
+    </section>
+
+    <!-- Conteúdo Principal -->
+    <main class="container">
+        <!-- Destaque -->
+        <section class="featured-news">
+            <article class="main-feature">
+                <img src="https://via.placeholder.com/800x450" alt="Destaque Principal">
+                <div class="feature-content">
+                    <span class="news-category">Política</span>
+                    <h2>Prefeito anuncia novas obras para o centro da cidade</h2>
+                    <p>O prefeito de Quixeramobim revelou o projeto de revitalização que deve começar em julho...</p>
+                    <a href="#" class="read-more">Leia mais <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </article>
+
+            <div class="secondary-features">
+                <article>
+                    <img src="https://via.placeholder.com/400x225" alt="Notícia 1">
+                    <span class="news-category">Educação</span>
+                    <h3>Escolas municipais recebem novos computadores</h3>
+                    <a href="#" class="read-more">Leia mais <i class="fas fa-arrow-right"></i></a>
+                </article>
+                <article>
+                    <img src="https://via.placeholder.com/400x225" alt="Notícia 2">
+                    <span class="news-category">Cultura</span>
+                    <h3>Festival de Quadrilhas Juninas começa na próxima semana</h3>
+                    <a href="#" class="read-more">Leia mais <i class="fas fa-arrow-right"></i></a>
+                </article>
+            </div>
+        </section>
+
+        <!-- Últimas Notícias -->
+        <section class="latest-news">
+            <h2><i class="fas fa-clock"></i> Últimas Notícias</h2>
+            <div class="news-grid" id="news-container">
+                <!-- As notícias serão carregadas via JavaScript -->
+            </div>
+            <button class="load-more" id="load-more">Carregar Mais Notícias</button>
+        </section>
+
+        <!-- Newsletter -->
+        <section class="newsletter">
+            <h2><i class="fas fa-envelope"></i> Receba notícias no seu e-mail</h2>
+            <form id="newsletter-form">
+                <input type="email" placeholder="Seu melhor e-mail" required>
+                <button type="submit">Assinar</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="container">
+            <div class="footer-columns">
+                <div class="footer-column">
+                    <h3>Quixeramobim Agora</h3>
+                    <p>O portal de notícias mais completo da região, trazendo informação confiável e atualizada sobre Quixeramobim e cidades vizinhas.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Anuncie Conosco</a></li>
+                        <li><a href="#">Trabalhe Conosco</a></li>
+                        <li><a href="#">Termos de Uso</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contato</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Rua Principal, 123 - Centro</p>
+                    <p><i class="fas fa-phone"></i> (88) 9999-9999</p>
+                    <p><i class="fas fa-envelope"></i> contato@quixeramobimagora.com.br</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="current-year"></span> Quixeramobim Agora - Todos os direitos reservados</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botão Voltar ao Topo -->
+    <button id="back-to-top"><i class="fas fa-arrow-up"></i></button>
+
+    <link rel="stylesheet" href="./style.css?v=1">
+</body>
+</html>
