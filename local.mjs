@@ -2,10 +2,22 @@ import http from 'node:http'
 import fs from 'node:fs'
 import {render} from './page.mjs'
 import {update} from './news.mjs'
-const seed=JSON.parse(fs.readFileSync('seed.json'))
-const rows=process.argv.includes('--refresh')?await update(seed):seed
+import {combine,fetchJobs,interval} from './jobs.mjs'
+let posts=JSON.parse(fs.readFileSync('seed.json'))
+let jobs=JSON.parse(fs.readFileSync('vacancies.json'))
+async function refresh(){
+ await Promise.all([
+  update(posts).then(r=>{posts=r}).catch(console.error),
+  fetchJobs().then(r=>{jobs=r}).catch(console.error)
+ ])
+}
+if(process.argv.includes('--refresh')){
+ await refresh()
+ setInterval(refresh,interval)
+}
+const port=Number(process.env.PORT||8787)
 http.createServer(async(req,res)=>{
- const r=render('http://localhost:8787'+req.url,rows,fs.readFileSync('style.css','utf8'))
+ const r=render('http://localhost:'+port+req.url,combine(jobs,posts),fs.readFileSync('style.css','utf8'))
  res.writeHead(r.status,Object.fromEntries(r.headers))
  res.end(await r.text())
-}).listen(8787,'127.0.0.1',()=>console.log('http://127.0.0.1:8787'))
+}).listen(port,'127.0.0.1',()=>console.log('http://127.0.0.1:'+port))

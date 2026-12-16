@@ -2,3 +2,10 @@
 @media(max-width:850px){.grid{display:block}.copy{padding:28px;width:67%}nav{gap:21px}.item h3{font-size:22px}}
 @media(max-width:680px){.bar{font-size:11px}header{flex-wrap:wrap;padding:15px 0;gap:15px}.brand{font-size:clamp(20px,7.35vw,38px)}form{width:100%;justify-content:space-between}input{width:85%}nav{font-size:14px}nav a{padding:12px 0}main{margin-top:16px}.hero{display:block;padding-top:47vw}.hero svg,.hero:after{width:100%;height:53vw}.hero:after{background:linear-gradient(0deg,#092f32,transparent 30%)}.copy{padding:0 21px 24px;width:100%}.copy h2{font-size:30px;margin:12px 0}.copy p{font-size:15px;margin:10px 0}.line{margin-top:25px}.line h2{font-size:24px}.line a{font-size:13px}.item{gap:14px;padding:18px 0}.item svg{width:66px;padding:5px}.item h3{font-size:20px}.item small,.copy small{font-size:10px}footer{display:block}article{margin:28px auto}}
 
+
+.jobbar,.jobbox{background:#dfefe8;padding:22px 26px;border-radius:14px;margin:20px 0}
+.jobbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.jobbar b,.jobbox h2{font:bold 26px Georgia;letter-spacing:-.5px}
+.jobbar span{font-weight:bold;color:#15554a}
+.jobbox h2{margin:8px 0}.jobbox p{margin:8px 0}.jobbox .cta:last-child{background:transparent;text-decoration:underline}
+@media(max-width:680px){.jobbar,.jobbox{padding:18px}.jobbar b{font-size:22px}.jobbox .cta{padding:10px;font-size:14px}}

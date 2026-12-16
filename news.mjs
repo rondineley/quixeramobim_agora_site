@@ -11,11 +11,12 @@ async function read(path){
  return r.text()
 }
 export async function update(old=[]){
- const html=await read('/informa.php')
+ const pages=await Promise.allSettled([read('/informa.php'),read('/secretaria.php?sec=22')])
+ const html=pages.map(p=>p.value||'').join('')
  const matches=[...html.matchAll(/class="tag_news">\s*#([^<]+)<\/span>\s*<h4[^>]*>\s*<a class="LinkInforma3" href="(\/informa\/(\d+)\/[\w-]+)">\s*<strong>(.*?)<\/strong>/gs)]
  if(!matches.length)throw Error('Formato desconhecido')
  const map=new Map(old.map(a=>[a.id,a]))
- for(const [,tag,path,id,raw] of matches.slice(0,12)){
+ for(const [,tag,path,id,raw] of matches.slice(0,18)){
   const title=sentence(clean(raw))
   if(!title||map.get(id)?.title===title&&map.get(id).url===base+path)continue
   try{
