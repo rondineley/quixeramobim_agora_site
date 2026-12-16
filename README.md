@@ -13,7 +13,7 @@ Portal independente de boletins municipais do Sertão Central do Ceará. A capa,
 
 ## Como os boletins são gerados
 
-O Worker consulta a [página de notícias da Prefeitura](https://www.quixeramobim.ce.gov.br/informa.php) no minuto 17 de cada hora. O coletor verifica até 12 publicações por rodada e identifica cada uma pelo código municipal. Só entram registros com data encontrada na página de origem. A seleção, as manchetes e os textos curtos usam regras e dados da fonte. O portal não faz apuração independente.
+O Worker consulta a [página de notícias da Prefeitura](https://www.quixeramobim.ce.gov.br/informa.php) no minuto 17 de cada hora. A primeira visita após uma hora sem tentativas também inicia uma coleta em segundo plano. Isso permite atualizar o arquivo em prévias sem cron. O coletor verifica até 12 publicações por rodada e identifica cada uma pelo código municipal. Só entram registros com data encontrada na página de origem. A seleção, as manchetes e os textos curtos usam regras e dados da fonte. O portal não faz apuração independente.
 
 O Durable Object mantém os 100 registros mais recentes. A primeira carga usa as 12 publicações de novembro e dezembro de 2026 em `seed.json`. Se a listagem falhar, o arquivo armazenado é preservado. Mudanças no HTML da Prefeitura podem exigir ajustes em `news.mjs`. Confirme retificações na fonte, pois alterações apenas no corpo de uma publicação já cadastrada não são detectadas.
 
