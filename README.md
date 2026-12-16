@@ -1,5 +1,7 @@
 # Quixeramobim Agora
 
+**[Acessar a prévia temporária do Quixeramobim Agora](https://quixeramobim-agora.jolly-cinnamon.workers.dev)** · A Cloudflare pode solicitar verificação no navegador. O endereço pode expirar.
+
 Portal independente de boletins municipais do Sertão Central do Ceará. A capa, as editorias, a busca e as notícias são renderizadas no servidor e funcionam sem JavaScript no navegador.
 
 ![Capa do portal em uma tela de computador](desktop.webp)
