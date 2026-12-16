@@ -6,7 +6,7 @@ export function sentence(s){
  return s.slice(0,1)+s.slice(1).toLowerCase().replace(names,x=>x.toUpperCase()).replace(/quixeramobim/g,'Quixeramobim').replace('cultura viva','Cultura Viva').replace('conferência nacional de saúde','Conferência Nacional de Saúde')
 }
 async function read(path){
- const r=await fetch(base+path,{signal:AbortSignal.timeout(8500),redirect:'error'})
+ const r=await fetch(base+path,{signal:AbortSignal.timeout(8500),redirect:'manual'})
  if(!r.ok)throw Error('Prefeitura HTTP '+r.status)
  return r.text()
 }
@@ -30,4 +30,3 @@ export async function update(old=[]){
  if(!map.size)throw Error('Nenhum boletim válido')
  return [...map.values()].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).slice(0,100)
 }
-
