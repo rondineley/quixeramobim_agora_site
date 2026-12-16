@@ -1,0 +1,33 @@
+const base='https://www.quixeramobim.ce.gov.br'
+const clean=s=>s.replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&nbsp;|\s+/g,' ').trim()
+const names=/\b(cacs|fundeb|sus|ce|pnab|iptu|ufc|ifce)\b/gi
+export function sentence(s){
+ if(s!==s.toUpperCase())return s
+ return s.slice(0,1)+s.slice(1).toLowerCase().replace(names,x=>x.toUpperCase()).replace(/quixeramobim/g,'Quixeramobim').replace('cultura viva','Cultura Viva').replace('conferência nacional de saúde','Conferência Nacional de Saúde')
+}
+async function read(path){
+ const r=await fetch(base+path,{signal:AbortSignal.timeout(8500),redirect:'error'})
+ if(!r.ok)throw Error('Prefeitura HTTP '+r.status)
+ return r.text()
+}
+export async function update(old=[]){
+ const html=await read('/informa.php')
+ const matches=[...html.matchAll(/class="tag_news">\s*#([^<]+)<\/span>\s*<h4[^>]*>\s*<a class="LinkInforma3" href="(\/informa\/(\d+)\/[\w-]+)">\s*<strong>(.*?)<\/strong>/gs)]
+ if(!matches.length)throw Error('Formato desconhecido')
+ const map=new Map(old.map(a=>[a.id,a]))
+ for(const [,tag,path,id,raw] of matches.slice(0,12)){
+  const title=sentence(clean(raw))
+  if(!title||map.get(id)?.title===title&&map.get(id).url===base+path)continue
+  try{
+   const doc=await read(path)
+   const date=doc.match(/bi-calendar-event[^>]*><\/i>\s*(\d\d)\/(\d\d)\/(\d{4})/)
+   if(!date)throw Error('Sem data')
+   const lead=clean(doc.match(/class=['"]p-abre['"]>(.*?)<\/p>/s)?.[1]||'')
+   const section=/cultura/i.test(title)?'Cultura':/edital|concurso/i.test(title)?'Editais':clean(tag)
+   map.set(id,{id,title,section,url:base+path,date:date[3]+'-'+date[2]+'-'+date[1],lead:sentence(lead.length>165?lead.slice(0,162).replace(/\s+\S*$/,'')+'…':lead)})
+  }catch(e){console.warn(id,e.message)}
+ }
+ if(!map.size)throw Error('Nenhum boletim válido')
+ return [...map.values()].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).slice(0,100)
+}
+
