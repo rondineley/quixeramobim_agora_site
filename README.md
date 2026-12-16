@@ -1,8 +1,10 @@
 # Quixeramobim Agora
 
-**[Acessar a prévia temporária do Quixeramobim Agora](https://quixeramobim-agora.shore-tornado.workers.dev)** · A Cloudflare pode solicitar verificação no navegador. O endereço pode expirar.
+**[Abrir o Quixeramobim Agora](https://rondineley.github.io/quixeramobim_agora_site/)** · [Empregos em Quixeramobim](https://rondineley.github.io/quixeramobim_agora_site/#/tema/empregos)
 
-Portal independente de boletins municipais do Sertão Central do Ceará. A capa, as editorias, a busca e as notícias são renderizadas no servidor e funcionam sem JavaScript no navegador.
+A edição pública no GitHub Pages usa a branch `gh-pages`. Ela consulta as vagas do IDT/SINE e o mural ao abrir e a cada duas horas enquanto a página estiver aberta. Os boletins municipais são da edição de 16/12/2026. A versão para Cloudflare Workers na branch `main` inclui a coleta de boletins no servidor.
+
+Portal independente de boletins municipais do Sertão Central do Ceará. Na versão para Workers, a capa, as editorias, a busca e as notícias são renderizadas no servidor e funcionam sem JavaScript no navegador.
 
 ![Capa do portal em uma tela de computador](desktop.webp)
 
@@ -46,6 +48,6 @@ A versão inicial em `qxbim site/` permanece como referência histórica e não 
 
 ## Empregos em Quixeramobim
 
-[Ver a seção na prévia temporária](https://quixeramobim-agora.shore-tornado.workers.dev/tema/empregos) · [Consultar diretamente o IDT/SINE](https://vagas.idt.org.br/?municipio=Quixeramobim)
+[Ver a seção de empregos](https://rondineley.github.io/quixeramobim_agora_site/#/tema/empregos) · [Consultar diretamente o IDT/SINE](https://vagas.idt.org.br/?municipio=Quixeramobim)
 
 O coletor usa o quadro público do IDT/SINE, filtra pelo município de trabalho e identifica ofertas pelo código oficial. Cada consulta válida substitui a lista anterior. Se a fonte falhar, preserva a última coleta e oculta ofertas com sete dias ou mais. A cópia inicial em `vacancies.json` segue o mesmo prazo. A disponibilidade pode mudar antes da próxima consulta. Os avisos da Prefeitura aparecem em uma lista separada. O mural do Instagram recebe imagens de anúncios autorizados pela [pasta stories](stories/README.md). [Enviar imagens](https://github.com/rondineley/quixeramobim_agora_site/upload/main/stories). A primeira consulta ocorre após a primeira visita, com atualização a cada duas horas. O site não acessa diretamente o perfil de terceiros.
