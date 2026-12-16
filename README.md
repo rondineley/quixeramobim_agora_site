@@ -1,6 +1,6 @@
 # Quixeramobim Agora
 
-**[Acessar a prévia temporária do Quixeramobim Agora](https://quixeramobim-agora.dedicated-tie-339.workers.dev)** · A Cloudflare pode solicitar verificação no navegador. O endereço pode expirar.
+**[Acessar a prévia temporária do Quixeramobim Agora](https://quixeramobim-agora.shore-tornado.workers.dev)** · A Cloudflare pode solicitar verificação no navegador. O endereço pode expirar.
 
 Portal independente de boletins municipais do Sertão Central do Ceará. A capa, as editorias, a busca e as notícias são renderizadas no servidor e funcionam sem JavaScript no navegador.
 
@@ -24,7 +24,7 @@ O Durable Object mantém os 100 registros mais recentes. A primeira carga usa as
 Com Node.js 22 ou superior, execute na raiz do repositório.
 
 ```sh
-node --test test.mjs jobs.test.mjs
+node --test test.mjs jobs.test.mjs stories.test.mjs
 node local.mjs
 ```
 
@@ -46,6 +46,6 @@ A versão inicial em `qxbim site/` permanece como referência histórica e não 
 
 ## Empregos em Quixeramobim
 
-[Ver a seção na prévia temporária](https://quixeramobim-agora.dedicated-tie-339.workers.dev/tema/empregos) · [Consultar diretamente o IDT/SINE](https://vagas.idt.org.br/?municipio=Quixeramobim)
+[Ver a seção na prévia temporária](https://quixeramobim-agora.shore-tornado.workers.dev/tema/empregos) · [Consultar diretamente o IDT/SINE](https://vagas.idt.org.br/?municipio=Quixeramobim)
 
-O coletor usa o quadro público do IDT/SINE, filtra pelo município de trabalho e identifica ofertas pelo código oficial. Cada consulta válida substitui a lista anterior. Se a fonte falhar, preserva a última coleta e oculta ofertas com sete dias ou mais. A cópia inicial em `vacancies.json` segue o mesmo prazo. A disponibilidade pode mudar antes da próxima consulta. Os avisos da Prefeitura aparecem em uma lista separada. O Instagram é um link complementar, sem coleta ou autenticação.
+O coletor usa o quadro público do IDT/SINE, filtra pelo município de trabalho e identifica ofertas pelo código oficial. Cada consulta válida substitui a lista anterior. Se a fonte falhar, preserva a última coleta e oculta ofertas com sete dias ou mais. A cópia inicial em `vacancies.json` segue o mesmo prazo. A disponibilidade pode mudar antes da próxima consulta. Os avisos da Prefeitura aparecem em uma lista separada. O mural do Instagram recebe imagens de anúncios autorizados pela [pasta stories](stories/README.md). [Enviar imagens](https://github.com/rondineley/quixeramobim_agora_site/upload/main/stories). A primeira consulta ocorre após a primeira visita, com atualização a cada duas horas. O site não acessa diretamente o perfil de terceiros.

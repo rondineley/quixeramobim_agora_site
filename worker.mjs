@@ -1,3 +1,4 @@
+import {readStories,withStories} from './stories.mjs'
 import {DurableObject} from 'cloudflare:workers'
 import {fetchJobs,interval,combine} from './jobs.mjs'
 import {update} from './news.mjs'
@@ -11,6 +12,7 @@ export class Archive extends DurableObject {
   const db=this.ctx.storage
   await db.setAlarm(Date.now()+interval)
   const results=await Promise.allSettled([
+   readStories().then(rows=>db.put('stories',rows)),
    fetchJobs().then(rows=>db.put('sine',rows)),
    this.latest().then(update).then(rows=>db.put('posts',rows))
   ])
@@ -20,7 +22,7 @@ export class Archive extends DurableObject {
  async visit(){
   const db=this.ctx.storage
   if(await db.getAlarm()===null)await db.setAlarm(Date.now()+1000)
-  return combine(await db.get('sine')||snapshot,await this.latest())
+  return withStories(combine(await db.get('sine')||snapshot,await this.latest()),await db.get('stories')||[])
  }
 }
 export default {
