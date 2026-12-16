@@ -6,6 +6,7 @@ const brand='Quixeramobim Agora'
 const href=a=>'/noticia/'+a.id
 const urlFor=s=>'/tema/'+encodeURIComponent(norm(s))
 function editorial(a){
+ if(a.published)return a
  if(a.id==='2019'&&a.title.includes('2027/2030'))return {...a,title:'Quixeramobim divulga representantes do CACS-Fundeb para 2027 a 2030',lead:'A Prefeitura publicou a lista do conselho municipal e as atas das eleições dos representantes.',extra:'A página reúne também as indicações para o conselho e a portaria de nomeação. Para conferir os nomes, consulte os documentos na seção de links da publicação.'}
  const ref=a.lead.match(/edital nº?\s*([0-9/]+)/i)?.[1]
  if(ref&&a.title.includes('convocação'))return {...a,title:a.title+' para a seleção '+ref,lead:'A Prefeitura de Quixeramobim publicou uma convocação referente à seleção pública do edital nº '+ref+'. Consulte o anexo da publicação para conferir a lista de candidatos.'}
@@ -16,7 +17,7 @@ export function render(url,rows,css){
  const {origin,pathname:p,searchParams}=new URL(url)
  const data=rows.map(editorial)
  const send=(body,type='text/html',status=200)=>new Response(body,{status,headers:{'Content-Type':type+'; charset=utf-8','Cache-Control':'public, max-age=120','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"}})
- const sections=[...new Set(data.map(a=>a.section))]
+ const sections=[...new Set(['Empregos',...data.map(a=>a.section)])]
  if(p==='/robots.txt')return send('User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml','text/plain')
  if(p==='/sitemap.xml')return send('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['/',...sections.map(urlFor),...data.map(href)].map(x=>'<url><loc>'+esc(origin+x)+'</loc></url>').join('')+'</urlset>','application/xml')
  if(p==='/feed.xml')return send('<rss version="2.0"><channel><title>'+brand+'</title><link>'+origin+'</link><description>Boletins municipais</description>'+data.map(a=>`<item><title>${esc(a.title)}</title><link>${origin+href(a)}</link><guid>${origin+href(a)}</guid><description>${esc(a.lead)}</description></item>`).join('')+'</channel></rss>','application/rss+xml')
@@ -26,13 +27,14 @@ export function render(url,rows,css){
  const home=p==='/'&&!q
  const missing=!story&&!section&&p!=='/'&&p!=='/ultimas'
  const headline=missing?'Página não encontrada':story?.title||section||(q?'Busca por “'+q+'”':home?'Notícias de Quixeramobim, Ceará':'Últimas notícias')
- const desc=story?.lead||'Acompanhe os boletins de Quixeramobim, no Sertão Central do Ceará. Educação, editais, cultura e saúde com links para a fonte oficial.'
+ const desc=story?.lead||(section==='Empregos'?'Vagas de emprego em Quixeramobim e links para os anúncios originais.':'')||'Acompanhe os boletins de Quixeramobim, no Sertão Central do Ceará. Educação, editais, cultura e saúde com links para a fonte oficial.'
  const list=data.filter(a=>(!section||a.section===section)&&norm([a.title,a.section,a.lead].join(' ')).includes(norm(q)))
  const a=data[0]
  const card=x=>`<a class="item" href="${href(x)}">${icon(x.section)}<div><small>${esc(x.section)}</small><h3>${esc(x.title)}</h3><time datetime="${x.date}">${day(x)}</time></div></a>`
  const hero=`<a class="hero" href="${href(a)}">${landscape()}<div class="copy"><small>${esc(a.section)} &nbsp; • &nbsp; ${day(a)}</small><h2>${esc(a.title)}</h2><p>${esc(a.lead)}</p><b>Ler notícia &nbsp; →</b></div></a>`
  const grid=arr=>'<div class="grid">'+arr.map(card).join('')+'</div>'
- const article=x=>`<article><small><a href="${urlFor(x.section)}">${esc(x.section)}</a></small><h1>${esc(x.title)}</h1><time datetime="${x.date}">${day(x)} · Boletim automático</time><p>${esc(x.lead||'A Prefeitura de Quixeramobim divulgou a publicação acima. Veja o conteúdo na fonte oficial.')}</p>${x.extra?'<p>'+esc(x.extra)+'</p>':''}<a class="cta" href="${esc(x.url)}">Ver publicação da Prefeitura ↗</a><aside>Este boletim foi gerado a partir de dados da Prefeitura de Quixeramobim. Confira prazos e possíveis retificações diretamente na fonte.</aside><a href="/">← Voltar à capa</a></article>`
+ const jobsLink='<a class="cta" href="https://www.instagram.com/empregosquixeramobim/">Ver @empregosquixeramobim no Instagram ↗</a>'
+ const article=x=>x.published?`<article><small><a href="/tema/empregos">Empregos</a></small><h1>${esc(x.title)}</h1><time datetime="${x.date}">${day(x)}</time><p>${esc(x.lead)}</p><a class="cta" href="${esc(x.url)}">Ver anúncio original ↗</a><aside>Fonte independente · @empregosquixeramobim. Confira se a vaga ainda está aberta com a empresa. Nunca pague para participar de uma seleção.</aside><a href="/tema/empregos">← Ver outras vagas</a></article>`:`<article><small><a href="${urlFor(x.section)}">${esc(x.section)}</a></small><h1>${esc(x.title)}</h1><time datetime="${x.date}">${day(x)} · Boletim automático</time><p>${esc(x.lead||'A Prefeitura de Quixeramobim divulgou a publicação acima. Veja o conteúdo na fonte oficial.')}</p>${x.extra?'<p>'+esc(x.extra)+'</p>':''}<a class="cta" href="${esc(x.url)}">Ver publicação da Prefeitura ↗</a><aside>Este boletim foi gerado a partir de dados da Prefeitura de Quixeramobim. Confira prazos e possíveis retificações diretamente na fonte.</aside><a href="/">← Voltar à capa</a></article>`
  const title=esc(headline+' | '+brand)
  const canonical=esc(origin+p)
  const schema={'@context':'https://schema.org','@type':story?'NewsArticle':'CollectionPage',url:origin+p,name:headline,...story&&{headline,datePublished:story.date,isBasedOn:story.url,author:{'@type':'Organization',name:brand}}}
@@ -40,6 +42,6 @@ export function render(url,rows,css){
  <body><div class="bar"><div><span>Quixeramobim · CE</span><span>${new Date().toLocaleDateString('pt-BR',{timeZone:'America/Fortaleza',dateStyle:'long'})}</span></div></div>
  <header><a class="brand" href="/"><svg viewBox="0 0 52 46" aria-hidden="true"><circle cx="26" cy="25" r="18" fill="#f59b34"/><path d="M0 29Q11 20 26 29T52 28V45H0" fill="#fffdf8"/><path d="M1 31Q12 23 26 31T51 30M5 39Q14 33 26 39T46 39" fill="none" stroke="#11635a" stroke-width="4"/></svg>Quixeramobim <em>Agora</em></a><form action="/" role="search"><input aria-label="Buscar notícias" type="search" name="q" placeholder="Buscar notícias" maxlength="100" value="${esc(q)}"><button aria-label="Buscar"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></button></form></header>
  <nav>${[['Início','/'],['Últimas','/ultimas'],...sections.map(s=>[s,urlFor(s)]),['RSS ↗','/feed.xml']].map(([s,u])=>`<a href="${u}" ${p===u&&!q?'class="on" aria-current="page"':''}>${esc(s)}</a>`).join('')}</nav>
- <main>${missing?'<h1>Página não encontrada</h1><a href="/">Voltar à capa</a>':story?article(story):home?'<h1 class="sr">'+brand+'</h1>'+hero+'<div class="line"><h2>Últimas notícias</h2><a href="/ultimas">Ver todas →</a></div>'+grid(data.slice(1,7)):'<h1>'+esc(headline)+'</h1>'+(list.length?grid(list):'<p>Nenhum resultado. Tente outro termo.</p><a href="/">Voltar à capa</a>')}</main>
+ <main>${missing?'<h1>Página não encontrada</h1><a href="/">Voltar à capa</a>':story?article(story):home?'<h1 class="sr">'+brand+'</h1>'+hero+'<div class="line"><h2>Últimas notícias</h2><a href="/ultimas">Ver todas →</a></div>'+grid(data.slice(1,7)):'<h1>'+esc(headline)+'</h1>'+(section==='Empregos'?'<p>Anúncios recentes de Quixeramobim. Confira requisitos e prazos na publicação original.</p>'+jobsLink+(list.length?grid(list):'<p>Ainda não há vagas importadas. Consulte o perfil pelo link acima.</p>'):list.length?grid(list):'<p>Nenhum resultado. Tente outro termo.</p><a href="/">Voltar à capa</a>')}</main>
  <footer><b>Quixeramobim Agora</b><p>Portal independente · Boletins automáticos da <a href="https://www.quixeramobim.ce.gov.br/informa.php">Prefeitura de Quixeramobim</a></p><a href="#">Voltar ao topo ↑</a></footer></body></html>`, 'text/html',missing?404:200)
 }

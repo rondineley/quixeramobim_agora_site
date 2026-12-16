@@ -43,3 +43,11 @@ A configuração está em `wrangler.jsonc`. Confira a rota pública, o cron e o 
 ## Revisão do projeto
 
 A versão inicial em `qxbim site/` permanece como referência histórica e não é servida pelo Worker. Ela repetia exemplos fictícios na paginação, registrava assinaturas apenas por alerta e carregava código da capa no formulário administrativo sem verificar os elementos. A versão atual dispensa esses formulários e usa links permanentes, títulos por página, URLs canônicas, Open Graph e dados estruturados. As ilustrações vetoriais e fontes do sistema dispensam downloads externos.
+
+## Empregos
+
+A página `/tema/empregos` aponta para [@empregosquixeramobim](https://www.instagram.com/empregosquixeramobim/). Para importar anúncios, configure no Worker permanente os segredos `IG_USER_ID` e `META_TOKEN` com a identificação da conta profissional que realiza a consulta e um token autorizado para Business Discovery via Facebook Login. Não use o ID do perfil consultado. O perfil de terceiros precisa ser elegível. Não salve credenciais no repositório.
+
+Após a configuração, a primeira visita inicia um alarme do Durable Object que se repete a cada duas horas, independentemente de novas visitas. A consulta considera as 50 publicações mais recentes e exibe trechos de legendas com sinais de vagas em Quixeramobim dos últimos sete dias. Não há leitura de imagens ou garantia de disponibilidade. Em caso de falha da API, os anúncios salvos continuam sujeitos ao limite de sete dias. Confira os logs do Worker e a validade do token.
+
+Execute `node --test test.mjs jobs.test.mjs` para testar com dados simulados.
