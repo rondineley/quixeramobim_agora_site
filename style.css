@@ -16,3 +16,16 @@
 .postgrid h3{margin:12px 16px 4px;font:bold 23px Georgia}.postgrid time{margin:0 16px;color:#506761;font-size:14px}
 .story img{display:block;width:min(100%,510px);margin:auto;border-radius:12px}.item img{width:76px;border-radius:6px}
 @media(max-width:680px){nav{flex-wrap:wrap;gap:4px 15px}nav a{padding:8px 0;font-size:13px}nav a:last-child{margin-left:0}}
+
+.dates{display:grid;gap:3px;font:14px/1.4 Arial,sans-serif;color:#506761;margin-top:8px}
+.dates time:last-child{font-weight:600}
+.hero .dates{color:#d5ede6}.hero .dates time:last-child{color:white}
+.cover{display:block;height:auto;object-fit:contain;background:#fff}
+.item .cover{width:29%;flex:none;border:1px solid #dce5de;border-radius:10px}
+.illustrated .cover{order:2;width:41%;margin:4% 4% 4% 0;border-radius:12px;box-shadow:0 6px 30px #092f3266}
+.illustrated .copy{width:55%;padding:38px}
+article figure{margin:24px auto;max-width:600px}article .cover{width:100%;border-radius:12px}
+figcaption{margin-top:8px;font:13px/1.5 Arial,sans-serif;color:#506761}
+article>svg{width:100px;margin-top:18px}
+@media(max-width:850px){.illustrated .copy{padding:24px}}
+@media(max-width:680px){.illustrated{padding:0}.illustrated .cover{width:78%;margin:6% auto}.illustrated .copy{width:100%;padding:0 20px 24px}.dates,.dates time{font-size:12px}.item .cover{width:28%}}

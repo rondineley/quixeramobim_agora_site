@@ -10,6 +10,14 @@ async function read(path){
  if(!r.ok)throw Error('Prefeitura HTTP '+r.status)
  return r.text()
 }
+export function coverFrom(doc){
+ const src=doc.match(/property=["']og:image["']\s+content=["']([^"']+)/i)?.[1]
+ if(!src)return
+ try{
+  const u=new URL(src,base)
+  if([base,'https://filesystem.assesi.com.br'].includes(u.origin)&&!u.username&&!u.password)return u.href
+ }catch{}
+}
 export async function update(old=[]){
  const pages=await Promise.allSettled([read('/informa.php'),read('/secretaria.php?sec=22')])
  const html=pages.map(p=>p.value||'').join('')
@@ -18,14 +26,14 @@ export async function update(old=[]){
  const map=new Map(old.map(a=>[a.id,a]))
  for(const [,tag,path,id,raw] of matches.slice(0,18)){
   const title=sentence(clean(raw))
-  if(!title||map.get(id)?.title===title&&map.get(id).url===base+path)continue
+  if(!title||map.get(id)?.cover&&map.get(id)?.publishedAt&&map.get(id)?.title===title&&map.get(id).url===base+path)continue
   try{
    const doc=await read(path)
    const date=doc.match(/bi-calendar-event[^>]*><\/i>\s*(\d\d)\/(\d\d)\/(\d{4})/)
    if(!date)throw Error('Sem data')
    const lead=clean(doc.match(/class=['"]p-abre['"]>(.*?)<\/p>/s)?.[1]||'')
    const section=/cultura/i.test(title)?'Cultura':/edital|concurso/i.test(title)?'Editais':clean(tag)
-   map.set(id,{id,title,section,url:base+path,date:date[3]+'-'+date[2]+'-'+date[1],lead:sentence(lead.length>165?lead.slice(0,162).replace(/\s+\S*$/,'')+'…':lead)})
+   map.set(id,{id,cover:coverFrom(doc),publishedAt:map.get(id)?.publishedAt||new Date().toISOString(),title,section,url:base+path,date:date[3]+'-'+date[2]+'-'+date[1],lead:sentence(lead.length>165?lead.slice(0,162).replace(/\s+\S*$/,'')+'…':lead)})
   }catch(e){console.warn(id,e.message)}
  }
  if(!map.size)throw Error('Nenhum boletim válido')

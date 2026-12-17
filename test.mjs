@@ -23,3 +23,14 @@ test('Coleta sem duplicação e proteção contra mudanças na fonte',async t=>{
  mock.mock.mockImplementation(async()=>new Response(''))
  await assert.rejects(update(result),/Formato desconhecido/)
 })
+
+test('Cada boletim tem capa, data da fonte e hora de publicação do portal',async()=>{
+ for(const a of seed){
+  const body=await get('/noticia/'+a.id).text()
+  assert.ok(a.cover && body.includes('src="'+a.cover+'"'))
+  assert.ok(body.includes('datetime="'+a.publishedAt+'"'))
+  assert.ok(body.includes('datetime="'+a.date+'"'))
+  assert.match(body,/No portal · \d\d\/\d\d\/\d{4} às \d\d:\d\d/)
+  assert.ok(body.includes('og:image'))
+ }
+})
