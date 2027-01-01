@@ -2,7 +2,13 @@
 
 **[Abrir o Quixeramobim Agora](https://rondineley.github.io/quixeramobim_agora_site/)** · [Empregos em Quixeramobim](https://rondineley.github.io/quixeramobim_agora_site/#/tema/empregos)
 
-A edição pública no GitHub Pages usa a branch `gh-pages`. Ela consulta as vagas do IDT/SINE e o mural ao abrir e a cada duas horas enquanto a página estiver aberta. Os boletins municipais são da edição de 16/12/2026. A versão para Cloudflare Workers na branch `main` inclui a coleta de boletins no servidor.
+A edição pública no GitHub Pages lê [edition.json](edition.json) da branch main. O [GitHub Actions](https://github.com/rondineley/quixeramobim_agora_site/actions/workflows/edicao.yml) executa a rotina todos os dias às **9h de Quixeramobim** (12h UTC). O horário de início pode variar com a fila do GitHub. A coleta independe de visitas. O site consulta a edição ao abrir e a cada 15 minutos enquanto estiver aberto. As vagas e o mural também são consultados diretamente a cada duas horas.
+
+A edição reúne boletins municipais, vagas do IDT/SINE e manchetes do [veículo regional](https://quixeramobimagora.com.br/), com crédito, imagem e link para a reportagem original. A data da edição é distinta da data de cada matéria. Se as duas fontes de notícias falharem, a edição anterior permanece disponível.
+
+Para executar manualmente, use **Run workflow** em Actions. Para testar localmente, use Node 24 e execute `node daily.mjs` e `node build-pages.mjs`. O segundo comando gera o index.html da branch gh-pages. A atualização do conteúdo diário dispensa recompilar a interface.
+
+## Versão alternativa em Cloudflare Workers
 
 Portal independente de boletins municipais do Sertão Central do Ceará. Na versão para Workers, a capa, as editorias, a busca e as notícias são renderizadas no servidor e funcionam sem JavaScript no navegador.
 

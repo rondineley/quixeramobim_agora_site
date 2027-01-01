@@ -29,3 +29,6 @@ figcaption{margin-top:8px;font:13px/1.5 Arial,sans-serif;color:#506761}
 article>svg{width:100px;margin-top:18px}
 @media(max-width:850px){.illustrated .copy{padding:24px}}
 @media(max-width:680px){.illustrated{padding:0}.illustrated .cover{width:78%;margin:6% auto}.illustrated .copy{width:100%;padding:0 20px 24px}.dates,.dates time{font-size:12px}.item .cover{width:28%}}
+
+nav{flex-wrap:wrap;gap:0 22px}.dates span{font-size:12px}.hero .dates span{color:#e0f0e9}.illustrated .cover{height:auto}.item .cover{height:auto}.hero .copy h2{font-size:clamp(28px,3.15vw,46px)}@media(max-width:680px){nav{gap:0 14px}.hero .copy h2{font-size:28px}}
+nav a:last-child{margin-left:0}@media(max-width:680px){nav{flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:thin}nav a{padding:12px 0}}
