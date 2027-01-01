@@ -1,0 +1,32 @@
+name: Edição diária de Quixeramobim
+on:
+  schedule:
+    - cron: '0 12 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['daily.mjs', '.github/workflows/edicao.yml']
+permissions:
+  contents: write
+concurrency:
+  group: edicao-diaria
+  cancel-in-progress: false
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test test.mjs jobs.test.mjs stories.test.mjs daily.test.mjs
+      - run: node daily.mjs
+      - name: Salvar edição
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add edition.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Atualiza notícias e vagas de Quixeramobim"
+          git push origin HEAD:main
